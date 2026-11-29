@@ -36,9 +36,13 @@
 #include <QPushButton>
 
 
+
 #include <QBoxLayout>
 #include <QSplitter>
 #include "private/qwindowcontainer_p.h"
+
+#include "browserpaths.h"
+#include "urlhelper.h"
 
 QT_BEGIN_NAMESPACE
 
@@ -263,6 +267,7 @@ TabView * TabWidget::createActiveTab()
 {
     TabView *tabView = createTab();
     setCurrentWidget(tabView);
+    tabView->loadUrl(INTERNAL_URL_SCHEME + "://" + BrowserPaths::blankPageName);
     return tabView;
 }
 

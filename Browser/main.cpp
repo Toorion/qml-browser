@@ -78,9 +78,17 @@ void messageHandler(QtMsgType type, const QMessageLogContext &context, const QSt
 int main(int argc, char *argv[])
 {
     qInstallMessageHandler(&messageHandler);
-
+  
+    
     // For linux required
-    qputenv("QTWEBENGINE_CHROMIUM_FLAGS", "--no-sandbox") ;
+    #ifdef Q_OS_LINUX
+    // There is no native Qt way for doing this before initializing QApplication, but after initializing QApplication, it's not possible to modify Chromium flags
+    if(std::getenv("WAYLAND_DISPLAY"))
+        qputenv("QTWEBENGINE_CHROMIUM_FLAGS", "--no-sandbox  --disable-gpu"); // This may move some work to your CPU, but normally there's no difference
+    else
+        qputenv("QTWEBENGINE_CHROMIUM_FLAGS", "--no-sandbox");
+    #endif
+
 
     MainApplication app(argc, argv);
     QCoreApplication::setApplicationName("QbqBrowser");
@@ -130,11 +138,10 @@ int main(int argc, char *argv[])
     qRegisterMetaType<DynamicObject*>();
     qRegisterMetaType<QQmlPropertyMap*>();
 
-    QString rawUrl(INTERNAL_URL_SCHEME + QLatin1String("://blank"));
     if (args.size() > 0) {
-        rawUrl = args.at(0);
+        window->tabWidget->currentView()->loadUrl(args.at(0));
     }
-    window->tabWidget->currentView()->loadUrl(rawUrl);
+    window->tabWidget->currentView()->reload();
 
     return app.exec();
 }

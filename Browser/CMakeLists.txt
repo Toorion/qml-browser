@@ -9,6 +9,7 @@ qt_add_executable(Browser
     completerheader.cpp
     completermodel.cpp
     completerrow.cpp
+    dappbridge.cpp
     downloaditemproxy.cpp
     htmlview.cpp
     main.cpp
