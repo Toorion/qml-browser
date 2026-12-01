@@ -235,6 +235,15 @@ NavigationBar::NavigationBar(QWidget *parent) : QToolBar(parent)
         TabView *tabView = (qobject_cast<TabWidget*>(this->parent()))->createActiveTab();
         tabView->loadUrl(INTERNAL_URL_SCHEME + "://" + BrowserPaths::bookmarksManagerName);
     });
+    
+    // DAPP manager
+    dappAction = new QAction(tr("SDAPPs"), this);
+    mainMenu->addAction(dappAction);
+    connect(dappAction, &QAction::triggered, this, [this](){
+        TabView *tabView = (qobject_cast<TabWidget*>(this->parent()))->createActiveTab();
+        tabView->loadUrl(INTERNAL_URL_SCHEME + "://" + BrowserPaths::dappManagerPageName);
+    });
+
 
     mainMenu->addSeparator();
 

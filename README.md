@@ -107,8 +107,7 @@ Telegram: [@qmlbrowser](https://t.me/qmlbrowser)
 
 ## ToDo
 
-- SDAPPS manager
-- SDAPPS access controll
+- SDAPPS access control
 - Network adapter for QML mode
 - Expand API model for QML pages
 - IPFS Support

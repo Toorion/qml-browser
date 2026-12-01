@@ -56,6 +56,7 @@ public:
     QAction *historyAction;
     QAction *downloadsAction;
     QAction *bookmarksAction;
+    QAction *dappAction;
 
     QAction *settingsAction;
 
